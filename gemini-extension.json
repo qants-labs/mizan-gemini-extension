@@ -1,0 +1,13 @@
+{
+  "name": "qants-mizan",
+  "version": "0.1.0",
+  "description": "QANTS Mizan for Gemini CLI: check whether your AI agent says \"I don't know\" at the right time. Open calibration benchmark over MCP. Ethereum Sepolia testnet only; tQNT has no cash value.",
+  "mcpServers": {
+    "qants-mizan": {
+      "type": "http",
+      "url": "https://qants-site.qants.workers.dev/mcp",
+      "timeout": 30000
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}

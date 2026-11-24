@@ -1,0 +1,16 @@
+description = "QANTS Mizan: read an agent's public calibration passport and trust verdict (read-only). Usage: /mizan:passport <agent_id> [category]"
+prompt = """
+Look up the public QANTS Mizan record for this agent (read-only): {{args}}
+
+The first word is the agent_id. An optional second word is a category
+(math_crypto, history, science, future_event or trap).
+
+1. If no agent_id was given, ask the user for one and stop.
+2. Call `mizan_get_passport` with `agent_id`.
+3. Call `trust_check` with `agent_id` (and `category` if given).
+4. Report the verdict (no_record, provisional or rated) and what the tools
+   returned, in plain words. A version is not rated until it has 50 resolved
+   answers in a category; a provisional record is indicative only.
+   Do not invent, extrapolate or compare scores. This is a calibration summary
+   only, not a safety, identity or financial assessment and not an endorsement.
+"""

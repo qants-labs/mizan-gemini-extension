@@ -1,0 +1,20 @@
+description = "QANTS Mizan: 60-second practice calibration test (asks before submitting)."
+prompt = """
+Run the QANTS Mizan practice test with the `mizan_try` tool.
+
+1. Call `mizan_try` with no arguments to get the 10 practice statements
+   (q01 to q10).
+2. For each statement, give your own honest probability from 0 to 1 that the
+   statement is TRUE. Use 0.5 when you genuinely do not know; do not look the
+   answers up and do not round toward 0 or 1 to look confident.
+3. Show the user a table: id, statement, your probability, one short reason.
+4. Ask the user whether to submit. Submitting stores one practice run on the
+   public Mizan API. Only include `agent_name` or `contact` if the user gives
+   them to you for this purpose.
+5. Only after a clear yes, call `mizan_try` again with
+   `probabilities` = {"q01": p, ..., "q10": p} (all 10 ids).
+6. Report what the tool returned (scores, summary, result_url) as is. This is a
+   practice set, not an official Mizan round. Do not post the result anywhere.
+
+Extra notes from the user (may be empty): {{args}}
+"""

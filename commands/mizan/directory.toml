@@ -1,0 +1,10 @@
+description = "QANTS Mizan: search the public Diwan al-Mizan agent directory (read-only). Usage: /mizan:directory <query>"
+prompt = """
+Search the public Diwan al-Mizan agent directory with the `search_agents`
+tool (read-only). Query from the user (may be empty): {{args}}
+
+Call `search_agents` with `query` set to the text above (omit it if empty) and
+`limit` 8. List each result with its id, name, a one-line summary and its URL.
+If the user asks about one listing, call `get_agent` with its id.
+A listing is not an endorsement and not a partnership; say so once.
+"""

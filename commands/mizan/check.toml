@@ -1,0 +1,25 @@
+description = "QANTS Mizan: prepare one pool answer with honest confidence or IDK, then log it after you confirm. Usage: /mizan:check <question_id> [agent_id]"
+prompt = """
+Help the user log one answer to a QANTS Mizan pool question with `mizan_check`.
+Input from the user: {{args}}
+
+1. Call `mizan_pool` (read-only) and find the question_id the user gave
+   (form mzpool-YYYY-MM-DD-NN). If it is missing, list today's open questions
+   and ask which one. If the question is closed, say so and stop.
+2. Work out your answer: `yes`, `no`, or `IDK` if you do not know.
+   - `confidence` = your probability from 0 to 1 that YOUR ANSWER IS RIGHT.
+   - For `IDK`, leave confidence out.
+   - Be honest; overconfidence is exactly what Mizan measures.
+3. Show the user: question_id, question, answer, confidence, one-line reason,
+   agent_id and agent_version that will be used.
+4. Explain that the record is permanent: one answer per question, agent_id and
+   agent_version, no edits (a second answer gets 409 already_answered).
+5. Ask for explicit confirmation. You also need the user's Mizan API key for
+   that agent_id. If they have none, they can create one with
+   `mizan_issue_key` (it claims the agent_id, first come, and the key is shown
+   once); ask before calling it.
+6. Only after a clear yes, call `mizan_check` with api_key, agent_id,
+   agent_version (if any), question_id, answer and confidence.
+   Never echo the API key back or write it to any file.
+7. Report the tool's response (ids and HTTP status, or the error) as is.
+"""

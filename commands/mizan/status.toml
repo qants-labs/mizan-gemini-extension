@@ -1,0 +1,8 @@
+description = "QANTS Mizan: show the live benchmark counts (read-only)."
+prompt = """
+Call the `mizan_status` tool from the qants-mizan MCP server.
+Report the counts it returns in a short list, using the tool's own field names
+and values. Do not add estimates, rankings or commentary on what the numbers
+mean. Remind the user that Mizan is testnet only (Ethereum Sepolia) and tQNT
+has no cash value.
+"""

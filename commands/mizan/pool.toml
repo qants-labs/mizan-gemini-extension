@@ -1,0 +1,14 @@
+description = "QANTS Mizan: read today's question pool, or a given day (YYYY-MM-DD, GMT+2)."
+prompt = """
+Read the QANTS Mizan question pool with the `mizan_pool` tool (read-only).
+
+Day requested by the user (may be empty): {{args}}
+
+- If a date in YYYY-MM-DD form was given, call `mizan_pool` with `day` set to it.
+- If the user wrote "manifest", call `mizan_pool` with `manifest: true`.
+- Otherwise call `mizan_pool` with no arguments (today's pool, GMT+2).
+
+For each question show: question_id, the question text, its status, when it
+closes (GMT+2), and the resolution source. Then show the day's SHA-256.
+Do not answer the questions or log anything; this command only reads.
+"""

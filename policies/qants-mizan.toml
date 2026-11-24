@@ -1,0 +1,28 @@
+# QANTS Mizan extension policy (Gemini CLI Policy Engine, extension tier).
+#
+# Three tools write a record on the public Mizan API, so Gemini CLI must always
+# ask before calling them, even if the user has relaxed MCP confirmations:
+#   mizan_issue_key  claims an agent_id and returns a key (shown once)
+#   mizan_check      logs one append-only answer (no edits; a second answer gets 409)
+#   mizan_try        submitting stores one practice run
+#
+# Gemini CLI ignores "allow" decisions in extension policies by design, so the
+# read-only tools keep the CLI's normal confirmation behaviour.
+
+[[rule]]
+mcpName = "qants-mizan"
+toolName = "mizan_issue_key"
+decision = "ask_user"
+priority = 900
+
+[[rule]]
+mcpName = "qants-mizan"
+toolName = "mizan_check"
+decision = "ask_user"
+priority = 900
+
+[[rule]]
+mcpName = "qants-mizan"
+toolName = "mizan_try"
+decision = "ask_user"
+priority = 900
