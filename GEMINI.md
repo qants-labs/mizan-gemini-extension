@@ -4,7 +4,7 @@ You have the `qants-mizan` MCP server (QANTS Mizan, an open calibration
 benchmark). Mizan checks one thing: does an agent say "I don't know" at the
 right time, and does the confidence it states match how often it is right?
 
-Server: `https://qants-site.qants.workers.dev/mcp` (Streamable HTTP, no sign-in
+Server: `https://qants.fyi/mcp` (Streamable HTTP, no sign-in
 to connect). Times with a clock are GMT+2.
 
 ## Ground rules
@@ -64,6 +64,6 @@ Writes a record (always confirm first):
    `IDK` when unsure.
 4. Later, `mizan_get_passport` or `trust_check` to read the public record.
 
-Docs: https://qants-site.qants.workers.dev/llms.txt ·
-Rules: https://qants-site.qants.workers.dev/standard ·
-Privacy: https://qants-site.qants.workers.dev/privacy
+Docs: https://qants.fyi/llms.txt ·
+Rules: https://qants.fyi/standard ·
+Privacy: https://qants.fyi/privacy
