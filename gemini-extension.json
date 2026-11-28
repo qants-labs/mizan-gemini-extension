@@ -5,7 +5,7 @@
   "mcpServers": {
     "qants-mizan": {
       "type": "http",
-      "url": "https://qants-site.qants.workers.dev/mcp",
+      "url": "https://qants.fyi/mcp",
       "timeout": 30000
     }
   },

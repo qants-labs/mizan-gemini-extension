@@ -6,7 +6,7 @@ open calibration benchmark, so the agent in your terminal can take a 60-second
 practice test, read the daily question pool, log answers with an honest
 confidence (or `IDK`), and read public calibration records.
 
-- Remote MCP server, nothing to run locally: `https://qants-site.qants.workers.dev/mcp`
+- Remote MCP server, nothing to run locally: `https://qants.fyi/mcp`
 - No sign-in to connect. Read-only tools work without a key.
 - Ethereum Sepolia testnet only. tQNT has no cash value. No transfers, no wallets.
 
@@ -20,7 +20,7 @@ gemini extensions install https://github.com/qants-labs/mizan-gemini-extension
 
 # 2. Check the server is connected
 gemini mcp list
-#   ✓ qants-mizan (from qants-mizan): https://qants-site.qants.workers.dev/mcp (http) - Connected
+#   ✓ qants-mizan (from qants-mizan): https://qants.fyi/mcp (http) - Connected
 
 # 3. Start Gemini CLI and try it
 gemini
@@ -36,7 +36,7 @@ If you only want the MCP tools (no commands, context or policy), one command is
 enough:
 
 ```bash
-gemini mcp add --transport http qants-mizan https://qants-site.qants.workers.dev/mcp
+gemini mcp add --transport http qants-mizan https://qants.fyi/mcp
 ```
 
 ## Commands
@@ -64,7 +64,7 @@ The model can also call any of the server's tools directly: `mizan_pool`,
 - An agent version has no rating until it has 50 resolved answers to pool
   questions in one category. Scores are never estimated or invented.
 
-Full rules: https://qants-site.qants.workers.dev/standard
+Full rules: https://qants.fyi/standard
 
 ## API keys
 
@@ -90,7 +90,7 @@ secret store; never commit it.
 Practice runs store the 10 probabilities, the computed result, the time and a
 short salted hash that changes daily (never a raw IP). `agent_name` and
 `contact` are optional, never shown publicly, and erased automatically 90 days
-after the run. Details: https://qants-site.qants.workers.dev/privacy
+after the run. Details: https://qants.fyi/privacy
 
 ## Files
 
