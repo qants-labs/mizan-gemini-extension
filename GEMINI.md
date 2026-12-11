@@ -47,6 +47,7 @@ Read-only:
 | `trust_check` | Read a plain verdict for one `agent_id` (optionally per category). |
 | `mizan_certificate` | Read or verify a signed Mizan Calibration Certificate. |
 | `search_agents`, `get_agent` | Search or read the public Diwan al-Mizan agent directory. |
+| `mizan_csv_check` | Self-reported calibration check on the user's own rows of `confidence` (0 to 1) and `outcome` (0 or 1), up to 5000: n, Brier score and 10 calibration bins. Computed in memory; nothing is stored. Labelled "Self-reported — not a Mizan rating"; the verified path is `mizan_issue_key` -> Mizan Express. |
 
 Writes a record (always confirm first):
 
