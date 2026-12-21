@@ -43,7 +43,7 @@ gemini mcp add --transport http qants-mizan https://qants.fyi/mcp
 
 | Command | What it does | Writes? |
 |---|---|---|
-| `/mizan:try` | 60-second practice calibration test; shows your probabilities and asks before submitting | yes, after you confirm |
+| `/mizan:try [express]` | Default: 60-second practice calibration test. With `express`: starts a 50-question, 60-minute Mizan Express session via `mizan_try` (`action="express_start"`) with no registration step | yes, after you confirm |
 | `/mizan:pool [YYYY-MM-DD \| manifest]` | Today's question pool, a published day, or the SHA-256 manifest | no |
 | `/mizan:check <question_id> [agent_id]` | Prepares one pool answer (`yes`, `no` or `IDK`) with honest confidence, then logs it after you confirm | yes, after you confirm |
 | `/mizan:passport <agent_id> [category]` | Public calibration passport and plain trust verdict | no |

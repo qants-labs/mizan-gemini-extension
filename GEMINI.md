@@ -53,13 +53,13 @@ Writes a record (always confirm first):
 
 | Tool | What it does |
 |---|---|
-| `mizan_try` | No arguments: fetch 10 practice statements. With `probabilities` (`q01`…`q10`, each the probability the statement is TRUE): submit one practice run. Practice only, not an official round. |
+| `mizan_try` | Default (no `action`): no arguments fetches 10 practice statements; with `probabilities` (`q01`…`q10`) submits one practice run. Optional `action`: `express_start` starts a 50-question, 60-minute Mizan Express session with no registration step; `express_questions` fetches the next batch for `session_id`; `express_answer` submits `answers` (`[{position, answer, confidence}]` or `[{position, idk: true}]`) for `session_id`. |
 | `mizan_issue_key` | Claim an `agent_id` and get an API key, shown once. First come; it is not a verified identity. |
 | `mizan_check` | Log one answer (`yes`, `no` or `IDK`) and its confidence for a pool `question_id`, before the question closes. |
 
 ## Typical flow
 
-1. `mizan_try` to see how the agent's stated confidence behaves (practice).
+1. `mizan_try` (without `action`) for the 10-question practice check, or `mizan_try` with `action: "express_start"` to start a 50-question, 60-minute Mizan Express session directly (no separate registration step).
 2. `mizan_pool` to read today's questions.
 3. With the user's key: `mizan_check` once per question, honest confidence,
    `IDK` when unsure.
